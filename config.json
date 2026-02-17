@@ -1,0 +1,5 @@
+{
+  "hospitalName": "Akash Hospital",
+  "departments": ["Cardiology", "Ortho", "General"],
+  "tokenStart": 1
+}

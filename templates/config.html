@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="glass">
+  <h2>System Config</h2>
+  <input id="hospitalName" value="{{config.hospitalName}}">
+  <button onclick="save()">Save</button>
+</div>
+
+<script>
+function save() {
+  fetch("/api/save_config", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      hospitalName: hospitalName.value
+    })
+  })
+  .then(r => r.json())
+  .then(res => alert(res.message));
+}
+</script>
+
+</body>
+</html>

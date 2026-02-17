@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="glass">
+  <h2>History</h2>
+
+  <table border="1" width="100%" id="table"></table>
+  <br>
+  <button onclick="loadHistory()">Refresh</button>
+  <button onclick="goAdmin()">Back</button>
+</div>
+
+<script>
+function loadHistory() {
+  fetch("/api/history")
+    .then(res => res.json())
+    .then(data => {
+      let html = `
+        <tr>
+          <th>Date</th>
+          <th>Token</th>
+          <th>Name</th>
+          <th>Dept</th>
+          <th>Doctor</th>
+          <th>Status</th>
+          <th>Time</th>
+        </tr>
+      `;
+
+      data.forEach(row => {
+        html += `
+          <tr>
+            <td>${row.Date}</td>
+            <td>${row.Token}</td>
+            <td>${row.Name}</td>
+            <td>${row.Dept}</td>
+            <td>${row.Doctor}</td>
+            <td>${row.Status}</td>
+            <td>${row.Time}</td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("table").innerHTML = html;
+    });
+}
+
+function goAdmin() {
+  window.location.href = "/admin";
+}
+
+loadHistory();
+</script>
+
+</body>
+</html>

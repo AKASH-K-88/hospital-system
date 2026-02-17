@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="glass">
+  <h2>Doctor Panel</h2>
+
+  <table border="1" width="100%" id="table"></table>
+
+  <br>
+  <button onclick="loadTokens()">Refresh</button>
+</div>
+
+<script>
+function loadTokens() {
+  fetch("/api/tokens")
+    .then(r => r.json())
+    .then(data => {
+
+      let html = `
+        <tr>
+          <th>Token</th>
+          <th>Patient</th>
+          <th>Status</th>
+        </tr>
+      `;
+
+      data.forEach(row => {
+        if (row.Status !== "Completed") {
+          html += `
+            <tr>
+              <td>${row.Token}</td>
+              <td>${row.Name}</td>
+              <td>
+                <button onclick="complete(${row.Token})">
+                  Complete
+                </button>
+              </td>
+            </tr>
+          `;
+        }
+      });
+
+      document.getElementById("table").innerHTML = html;
+    });
+}
+
+function complete(token) {
+  fetch("/api/update_status", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      token: token,
+      status: "Completed"
+    })
+  })
+  .then(r => r.json())
+  .then(res => {
+    alert(res.message);
+    loadTokens();
+  });
+}
+
+loadTokens();
+</script>
+
+</body>
+</html>
